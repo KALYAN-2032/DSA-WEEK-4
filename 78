@@ -1,0 +1,23 @@
+class Solution {
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+        backtrack(0, nums, new ArrayList<>(), result);
+        return result;
+    }
+
+    private void backtrack(int index, int[] nums, List<Integer> current, List<List<Integer>> result) {
+        // Save a snapshot of the current subset
+        result.add(new ArrayList<>(current));
+
+        for (int i = index; i < nums.length; i++) {
+            // 1. Choose: include nums[i]
+            current.add(nums[i]);
+
+            // 2. Explore: build subsets starting from the next index
+            backtrack(i + 1, nums, current, result);
+
+            // 3. Unchoose (Backtrack): remove nums[i] before the next iteration
+            current.remove(current.size() - 1);
+        }
+    }
+}
